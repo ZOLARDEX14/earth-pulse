@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: earth_pulse_db
+    environment:
+      POSTGRES_DB: earth_pulse
+      POSTGRES_USER: pulse_admin
+      POSTGRES_PASSWORD: super_secure_password_99
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: earth_pulse_backend
+    environment:
+      - DATABASE_URL=postgresql://pulse_admin:super_secure_password_99@database:5432/earth_pulse
+    ports:
+      - "8000:8000"
+    depends_on:
+      - database
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: earth_pulse_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  pgdata:
