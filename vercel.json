@@ -2,12 +2,12 @@
   "experimentalServices": {
     "frontend": {
       "root": "frontend",
-      "routePrefix": "/",
       "framework": "nextjs"
     },
     "backend": {
       "root": "backend",
-      "routePrefix": "/backend"
+      "framework": "fastapi",
+      "entrypoint": "app/main.py"
     }
   }
 }
